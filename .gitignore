@@ -47,3 +47,5 @@ desktop.ini
 # editors
 .vscode/
 .idea/
+
+.vercel
