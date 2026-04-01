@@ -1,13 +1,21 @@
+import { Badge } from '@/components/ui/badge'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion'
+
 const pillars = [
   {
     num: '01',
     name: 'EXPLORAÇÃO',
     icon: '🔍',
     color: '#7C3AED',
-    glow: 'rgba(124,58,237,0.25)',
     border: 'rgba(124,58,237,0.35)',
     bg: 'rgba(124,58,237,0.08)',
-    description: 'Teste de criativos, públicos, ofertas e plataformas (Meta + Google).',
+    description:
+      'Teste de criativos, públicos, ofertas e plataformas (Meta + Google Ads). O ciclo se repete infinitamente — sem estagnação.',
     tag: 'Ciclo contínuo e infinito',
   },
   {
@@ -15,10 +23,10 @@ const pillars = [
     name: 'LAPIDAÇÃO',
     icon: '💎',
     color: '#2563EB',
-    glow: 'rgba(37,99,235,0.25)',
     border: 'rgba(37,99,235,0.35)',
     bg: 'rgba(37,99,235,0.08)',
-    description: 'Os melhores ativos ganham variações. Objetivo: menor custo + lead mais qualificado.',
+    description:
+      'Os melhores ativos ganham variações. Objetivo: menor custo por lead + perfil de lead mais qualificado para o seu produto.',
     tag: 'Otimização orientada a dados',
   },
   {
@@ -26,10 +34,10 @@ const pillars = [
     name: 'ESCALA',
     icon: '🚀',
     color: '#06B6D4',
-    glow: 'rgba(6,182,212,0.25)',
     border: 'rgba(6,182,212,0.35)',
     bg: 'rgba(6,182,212,0.08)',
-    description: 'Com a melhor combinação: mesmo orçamento, mais investimento ou multiplicar canais (Google / TikTok Ads).',
+    description:
+      'Com a melhor combinação validada: mantemos o orçamento, aumentamos o investimento ou multiplicamos canais (Google Ads, TikTok Ads).',
     tag: 'Crescimento previsível',
   },
   {
@@ -37,17 +45,17 @@ const pillars = [
     name: 'EXTRAÇÃO',
     icon: '🎯',
     color: '#D946EF',
-    glow: 'rgba(217,70,239,0.25)',
     border: 'rgba(217,70,239,0.35)',
     bg: 'rgba(217,70,239,0.08)',
-    description: 'Remarketing de quem engajou + Lookalike dos melhores leads → novos públicos inteligentes.',
+    description:
+      'Remarketing de quem engajou + Lookalike dos melhores leads = novos públicos inteligentes. Cada real investido rende mais.',
     tag: 'Máxima eficiência do budget',
   },
 ]
 
 function CheckIcon({ color }: { color: string }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" className="flex-shrink-0">
       <path d="M20 6L9 17l-5-5" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
@@ -56,87 +64,79 @@ function CheckIcon({ color }: { color: string }) {
 export default function S3Solution() {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center px-10 relative overflow-hidden">
-      {/* Background glow */}
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-          width: '70%', height: '70%',
-          background: 'radial-gradient(ellipse, rgba(124,58,237,0.08) 0%, transparent 70%)',
-        }}
-      />
+      <div className="absolute pointer-events-none" style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '70%', height: '70%', background: 'radial-gradient(ellipse, rgba(124,58,237,0.07) 0%, transparent 70%)' }} />
 
       {/* Header */}
-      <div className="text-center mb-8 relative z-10">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] mb-3" style={{ color: '#7C3AED' }}>
+      <div className="text-center mb-7 relative z-10">
+        <Badge className="mb-3 text-xs tracking-widest uppercase font-bold" style={{ background: 'rgba(124,58,237,0.2)', color: '#7C3AED', border: '1px solid rgba(124,58,237,0.35)' }}>
           Como fazemos diferente
-        </p>
+        </Badge>
         <h2 className="text-4xl md:text-5xl font-black text-white">
           Metodologia{' '}
           <span className="gradient-text">4 Pilares NexStation</span>
         </h2>
       </div>
 
-      {/* Pillar cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-6xl relative z-10 mb-6">
+      {/* Accordion */}
+      <Accordion
+        defaultValue={[0, 1, 2, 3]}
+        className="w-full max-w-3xl relative z-10 gap-2"
+      >
         {pillars.map((p, i) => (
-          <div
+          <AccordionItem
             key={i}
-            className="relative p-6 rounded-2xl flex flex-col"
-            style={{ background: p.bg, border: `1px solid ${p.border}`, boxShadow: `0 0 24px ${p.glow}` }}
+            value={i}
+            className="mb-2 rounded-xl overflow-hidden border-none"
+            style={{ background: p.bg, border: `1px solid ${p.border}` }}
           >
-            {/* Number badge */}
-            <div
-              className="text-xs font-black tracking-widest mb-3 inline-block"
-              style={{ color: p.color }}
-            >
-              PILAR {p.num}
-            </div>
-            <div className="text-2xl mb-2">{p.icon}</div>
-            <h3 className="text-lg font-black text-white mb-3 tracking-wide">{p.name}</h3>
-            <p className="text-white/60 text-sm leading-relaxed flex-1">{p.description}</p>
-            <div
-              className="mt-4 pt-3 text-xs font-semibold flex items-center gap-1.5"
-              style={{ borderTop: `1px solid ${p.border}`, color: p.color }}
-            >
-              <CheckIcon color={p.color} />
-              {p.tag}
-            </div>
-          </div>
+            <AccordionTrigger className="px-5 py-3 hover:no-underline hover:bg-white/4 transition-colors">
+              <div className="flex items-center gap-3">
+                <span className="text-lg">{p.icon}</span>
+                <Badge
+                  className="text-[10px] font-black tracking-widest px-2 py-0.5"
+                  style={{ background: `${p.color}20`, color: p.color, border: `1px solid ${p.color}40` }}
+                >
+                  PILAR {p.num}
+                </Badge>
+                <span className="font-black text-white text-sm tracking-wide">{p.name}</span>
+              </div>
+            </AccordionTrigger>
+            <AccordionContent className="px-5 pb-4">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-2">{p.description}</p>
+              <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: p.color }}>
+                <CheckIcon color={p.color} />
+                {p.tag}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
         ))}
-      </div>
+      </Accordion>
 
-      {/* Flow arrows */}
-      <div className="flex items-center gap-2 relative z-10 mb-6">
+      {/* Flow + extras */}
+      <div className="flex flex-wrap items-center justify-center gap-2 mt-5 relative z-10">
         {pillars.map((p, i) => (
-          <div key={i} className="flex items-center gap-2">
-            <div
-              className="px-3 py-1 rounded-full text-xs font-bold"
-              style={{ background: `${p.color}20`, color: p.color, border: `1px solid ${p.color}40` }}
+          <span key={i} className="flex items-center gap-1.5">
+            <Badge
+              className="text-[10px] font-bold"
+              style={{ background: `${p.color}15`, color: p.color, border: `1px solid ${p.color}35` }}
             >
               {p.name}
-            </div>
-            {i < pillars.length - 1 && (
-              <span className="text-white/25 text-sm">→</span>
-            )}
-          </div>
+            </Badge>
+            {i < pillars.length - 1 && <span className="text-white/20 text-xs">→</span>}
+          </span>
         ))}
-        <span className="text-white/25 text-sm ml-1">↺</span>
+        <span className="text-white/20 text-xs ml-1">↺</span>
       </div>
 
       {/* Extras */}
-      <div className="flex flex-wrap justify-center gap-3 relative z-10">
+      <div className="flex flex-wrap justify-center gap-2 mt-3 relative z-10">
         {[
           '✅ Feedbacks contínuos sobre qualidade dos leads',
           '📈 Plano de crescimento baseado no faturamento atual e desejado',
         ].map((item, i) => (
-          <div
-            key={i}
-            className="px-4 py-2 rounded-full text-sm text-white/70"
-            style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}
-          >
+          <Badge key={i} variant="secondary" className="px-3 py-1 text-xs text-white/60 bg-white/5 border-white/10">
             {item}
-          </div>
+          </Badge>
         ))}
       </div>
     </div>

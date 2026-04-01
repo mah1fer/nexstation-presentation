@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR" className={cn("h-full", "font-sans", geist.variable)}>
+    <html lang="pt-BR" className={cn("h-full dark", "font-sans", geist.variable)}>
       <body className="h-full overflow-hidden" style={{ background: '#0D0B1E' }}>
         {children}
       </body>
